@@ -1,0 +1,27 @@
+# Environment variables & secrets
+.env
+*.env
+backend/.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python virtual environment & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Old backup folder
+frontend_old/

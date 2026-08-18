@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Dark Power BI Color Theme Variables ─── */
+@layer base {
+  :root {
+    --background:    #111213;
+    --foreground:    #f0f0f0;
+    --card:          #1a1b1e;
+    --card-foreground: #f0f0f0;
+    --border:        #2d2f36;
+    --glass-bg:      rgba(26, 27, 30, 0.92);
+    --glass-border:  rgba(184, 212, 0, 0.12);
+    --accent-lime:   #b8d400;
+    --accent-dim:    #8ba200;
+    --muted:         #6b7280;
+    --panel-2:       #222327;
+  }
+
+  /* Force dark mode as default for this app */
+  html {
+    color-scheme: dark;
+  }
+
+  .dark, :root {
+    --background:    #111213;
+    --foreground:    #f0f0f0;
+    --card:          #1a1b1e;
+    --card-foreground: #f0f0f0;
+    --border:        #2d2f36;
+    --glass-bg:      rgba(26, 27, 30, 0.95);
+    --glass-border:  rgba(184, 212, 0, 0.12);
+  }
+}
+
+/* ─── Base Body ─── */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: var(--foreground);
+  }
+
+  ::selection {
+    background-color: rgba(184, 212, 0, 0.25);
+    color: #f0f0f0;
+  }
+}
+
+/* ─── Reusable Component Styles ─── */
+@layer components {
+
+  /* Dark glassmorphism panel */
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+  }
+
+  /* Power BI style stat card with lime glow on hover */
+  .glow-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .glow-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 24px rgba(184, 212, 0, 0.2), 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-color: rgba(184, 212, 0, 0.25) !important;
+  }
+
+  /* Lime accent border top strip */
+  .card-accent-top::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #b8d400, #2d7d32);
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* Primary button — lime */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 22px;
+    background: linear-gradient(135deg, #b8d400, #8ba200);
+    color: #111213;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 6px;
+    box-shadow: 0 0 16px rgba(184, 212, 0, 0.3);
+    transition: all 0.25s ease;
+    letter-spacing: 0.01em;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #c6e400, #a3bc00);
+    box-shadow: 0 0 28px rgba(184, 212, 0, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  /* Secondary ghost button */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 22px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #c0c0c0;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid #2d2f36;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(184, 212, 0, 0.08);
+    border-color: rgba(184, 212, 0, 0.3);
+    color: #b8d400;
+  }
+
+  /* Lime accent label badge */
+  .badge-lime {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: rgba(184, 212, 0, 0.12);
+    color: #b8d400;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+    border: 1px solid rgba(184, 212, 0, 0.25);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Dark input / select */
+  .input-dark {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #2d2f36;
+    color: #f0f0f0;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .input-dark:focus {
+    border-color: rgba(184, 212, 0, 0.4);
+    box-shadow: 0 0 0 3px rgba(184, 212, 0, 0.08);
+  }
+
+  /* Toolbar pill slicer button */
+  .slicer-pill {
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .slicer-pill.active {
+    background: #b8d400;
+    color: #111213;
+    box-shadow: 0 0 10px rgba(184, 212, 0, 0.4);
+  }
+
+  .slicer-pill:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+    color: #9ca3af;
+  }
+
+  .slicer-pill:not(.active):hover {
+    background: rgba(184, 212, 0, 0.1);
+    color: #b8d400;
+  }
+
+  /* Power BI style section header bar */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #b8d400;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d2f36;
+    margin-bottom: 14px;
+  }
+
+  .section-header::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: #b8d400;
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(184, 212, 0, 0.6);
+  }
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar           { width: 6px; height: 6px; }
+::-webkit-scrollbar-track     { background: transparent; }
+::-webkit-scrollbar-thumb     { background: #2d2f36; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover{ background: rgba(184, 212, 0, 0.4); }
+
+/* ─── Lime Glow Utilities ─── */
+.text-lime-glow {
+  color: #b8d400;
+  text-shadow: 0 0 12px rgba(184,212,0,0.5);
+}
+
+.border-lime-glow {
+  border-color: rgba(184,212,0,0.35) !important;
+  box-shadow: 0 0 12px rgba(184,212,0,0.15);
+}
+
+/* ─── Chart tooltip override ─── */
+.recharts-tooltip-wrapper .custom-tooltip {
+  background: #1a1b1e !important;
+  border: 1px solid #2d2f36 !important;
+}
+
+/* ─── Print Styles ─── */
+@media print {
+  nav, .powerbi-toolbar, .btn-primary, .btn-secondary, form {
+    display: none !important;
+  }
+  body {
+    background: #111213 !important;
+    color: #f0f0f0 !important;
+  }
+  .glass-panel {
+    border: 1px solid #2d2f36;
+    box-shadow: none;
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+}
